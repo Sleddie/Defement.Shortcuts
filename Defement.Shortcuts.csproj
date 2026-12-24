@@ -1,7 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>net10.0;net5.0;netcoreapp2.0;netcoreapp1.0;net45;netstandard2.0;netstandard1.0</TargetFrameworks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Version>0.0.0</Version>
+    <Authors>Sleddie</Authors>
+    <Copyright>Copyright (c) 2026 Sleddie</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <RepositoryUrl>https://github.com/Sleddie/Defement.Shortcuts</RepositoryUrl>
+    <Description>Useful if you are going to set up shortcuts for your app.</Description>
+    <PackageReleaseNotes></PackageReleaseNotes>
+    <PackageTags>defement;shortcut;hotkey</PackageTags>
   </PropertyGroup>
 
 </Project>
