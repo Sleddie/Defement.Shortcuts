@@ -1,2 +1,11 @@
 # Defement.Shortcuts
-Useful if you are going to set up shortcuts for your app
+
+---
+
+### Target frameworks:
+
+---
+
+### License
+
+Licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.  
