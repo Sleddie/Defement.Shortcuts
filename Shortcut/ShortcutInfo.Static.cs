@@ -33,5 +33,28 @@ namespace Defement.Shortcuts
 
             return true;
         }
+
+        public static bool TryCreateKeyShortcut(
+            InputKey key,
+            InputModifierKey modifiers,
+            out InputKeyShortcut? hotkey)
+        {
+            if (!IsKeyShortcutValid(key, modifiers))
+            {
+                hotkey = null;
+                return false;
+            }
+
+            try
+            {
+                hotkey = new(key, modifiers);
+                return true;
+            }
+            catch (Exception)
+            {
+                hotkey = null;
+                return false;
+            }
+        }
     }
 }
