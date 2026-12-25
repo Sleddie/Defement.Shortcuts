@@ -1,0 +1,43 @@
+using System;
+
+namespace Defement.Shortcuts
+{
+    public class InputKeyShortcut : IEquatable<InputKeyShortcut>, IComparable<InputKeyShortcut>
+    {
+        public InputKeyShortcut(InputKey key, InputModifierKey modifiers)
+        {
+            Key = key;
+            Modifiers = modifiers;
+        }
+
+        /// <summary>Gets the main non-modifier key of the shortcut.</summary>
+        public InputKey Key { get; }
+
+        /// <summary>Gets the modifier keys of the shortcut.</summary>
+        public InputModifierKey Modifiers { get; }
+
+        /// <summary>Converts specified key shortcut to display string.</summary>
+        /// <returns>The string that represents the key shortcut.</returns>
+        public string ToDisplayString()
+        {
+            string keyName = Key.ToString();
+            string modifiersString = Modifiers.ToDisplayString();
+            string shortcutString = string.IsNullOrWhiteSpace(modifiersString)
+                ? keyName
+                : $"{modifiersString}+{keyName}";
+            return shortcutString;
+        }
+
+        /// <summary>Determines whether two specified key shortcuts are the same.</summary>
+        /// <param name="other">The other key shortcut.</param>
+        /// <returns><c>true</c>, if two key shortcuts are the same, otherwise, <c>false</c>.</returns>
+        public bool Equals(InputKeyShortcut other) =>
+            ToDisplayString().Equals(other?.ToDisplayString(), StringComparison.CurrentCultureIgnoreCase);
+
+        /// <summary>Determines whether two specified key shortcuts are the same.</summary>
+        /// <param name="other">The other key shortcut.</param>
+        /// <returns><c>0</c>, if two key shortcuts are the same, otherwise, <c>-1</c> (no sorting intended).</returns>
+        public int CompareTo(InputKeyShortcut other) =>
+            Equals(other) ? 0 : -1;
+    }
+}
