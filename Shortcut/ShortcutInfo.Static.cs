@@ -1,3 +1,7 @@
+#if NETCOREAPP3_0_OR_GREATER || NETSTANDARD2_1_OR_GREATER
+#nullable enable
+#endif
+
 using System;
 
 namespace Defement.Shortcuts
@@ -37,7 +41,13 @@ namespace Defement.Shortcuts
         public static bool TryCreateKeyShortcut(
             InputKey key,
             InputModifierKey modifiers,
-            out InputKeyShortcut? hotkey)
+            out
+#if NETCOREAPP3_0_OR_GREATER || NETSTANDARD2_1_OR_GREATER
+            InputKeyShortcut?
+#else
+            InputKeyShortcut
+#endif
+            keyShortcut)
         {
             if (!IsKeyShortcutValid(key, modifiers))
             {
