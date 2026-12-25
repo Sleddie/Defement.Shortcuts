@@ -15,7 +15,9 @@ namespace Defement.Shortcuts
         /// <summary>The ALT key.</summary>
         Alt = 0b_0100,
         /// <summary>The right OS key (Super, Windows, Command or other key with OS logo).</summary>
-        OsKey = 0b_1000
+        OsKey = 0b_1000,
+        /// <summary>The combination of all modifier keys that is defined in the <see cref="InputModifierKey"/> enumeration.</summary>
+        DefinedKeys = 0b_1111
     }
 
     /// <summary>Provides extension methods for <see cref="InputModifierKey"/> enumeration.</summary>
@@ -80,6 +82,20 @@ namespace Defement.Shortcuts
             modifier.HasFlag(InputModifierKey.Alt, ref displayString);
             modifier.HasFlag(InputModifierKey.OsKey, ref displayString);
             return displayString;
+        }
+
+        /// <summary>Determines whether the specified value of <see cref="InputModifierKey"/> is valid.</summary>
+        /// <param name="modifierKeys">The value to validate.</param>
+        /// <returns><c>true</c>, if <paramref name="modifierKeys"/> is defained in the <see cref="InputModifierKey"/> enumeration,
+        /// otherwise, <c>false</c>.</returns>
+        public static bool IsDefinedModifierKeys(this InputModifierKey modifierKeys)
+        {
+            if (modifierKeys != InputModifierKey.None)
+            {
+                return (modifierKeys & ~InputModifierKey.DefinedKeys) == 0;
+            }
+
+            return true;
         }
     }
 }
