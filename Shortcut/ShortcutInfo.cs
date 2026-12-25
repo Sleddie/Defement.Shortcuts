@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Defement.Shortcuts
 {
-    public partial class ShortcutInfo : IEquatable<KeyGesture>, IComparable<KeyGesture>
+    public partial class ShortcutInfo : IEquatable<InputKeyShortcut>, IComparable<InputKeyShortcut>
     {
 #if NET7_0_OR_GREATER
         public ShortcutInfo() { }
@@ -23,21 +23,21 @@ namespace Defement.Shortcuts
 #if NET7_0_OR_GREATER
         public required string Name { get; init; }
         public required string Description { get; init; }
-        public required KeyGesture KeyShortcut { get; init; }
+        public required InputKeyShortcut KeyShortcut { get; init; }
 #else
         public string Name { get; }
         public string Description { get; }
-        public KeyGesture KeyShortcut { get; }
+        public InputKeyShortcut KeyShortcut { get; }
 #endif
 
         public string KeyShortcutString => KeyShortcut.ToDisplayString();
 
         public override string ToString() => KeyShortcutString;
 
-        public bool Equals(KeyGesture otherKeyShortcut) =>
+        public bool Equals(InputKeyShortcut otherKeyShortcut) =>
             CompareTo(otherKeyShortcut) == 0;
 
-        public int CompareTo(KeyGesture otherKeyShortcut) =>
+        public int CompareTo(InputKeyShortcut otherKeyShortcut) =>
             KeyShortcut.CompareTo(otherKeyShortcut);
 
         public void Invoke() => OnInvoked(new EventArgs());
@@ -48,18 +48,18 @@ namespace Defement.Shortcuts
             Invoked?.Invoke(this, e);
 }
 
-    public class ShortcutInfoComparer : IEqualityComparer<KeyGesture>, IComparer<KeyGesture>
+    public class ShortcutInfoComparer : IEqualityComparer<InputKeyShortcut>, IComparer<InputKeyShortcut>
     {
-        public bool Equals(KeyGesture x, KeyGesture y) =>
+        public bool Equals(InputKeyShortcut x, InputKeyShortcut y) =>
             Compare(x, y) == 0;
 
         public int GetHashCode(
 #if NET7_0_OR_GREATER
             [System.Diagnostics.CodeAnalysis.DisallowNull]
 #endif
-            KeyGesture obj) => obj.ToDisplayString().GetHashCode();
+            InputKeyShortcut obj) => obj.ToDisplayString().GetHashCode();
 
-        public int Compare(KeyGesture x, KeyGesture y)
+        public int Compare(InputKeyShortcut x, InputKeyShortcut y)
         {
             if (x is null)
                 return y is null ? 0 : -1;
@@ -70,7 +70,7 @@ namespace Defement.Shortcuts
 
     public static class ShortcutKeyExtension
     {
-        extension(KeyGesture key)
+        extension(InputKeyShortcut key)
         {
             public string ToDisplayString()
             {
@@ -82,7 +82,7 @@ namespace Defement.Shortcuts
                 return shortcutString;
             }
 
-            public int CompareWith(KeyGesture? other) =>
+            public int CompareWith(InputKeyShortcut? other) =>
                 key.ToDisplayString().Equals(other?.ToDisplayString()) ? 0 : -1;
         }
     }
