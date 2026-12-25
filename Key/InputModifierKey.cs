@@ -37,7 +37,7 @@ namespace Defement.Shortcuts
                 case InputModifierKey.Alt:
                     return "Alt";
                 case InputModifierKey.OsKey:
-                    return "OS";
+                    return GetOsKeyDisplayName();
                 default:
                     return "";
             }
@@ -96,6 +96,19 @@ namespace Defement.Shortcuts
             }
 
             return true;
+        }
+
+        private static string GetOsKeyDisplayName()
+        {
+#if NET5_0_OR_GREATER
+            if (OperatingSystem.IsLinux() || OperatingSystem.IsFreeBSD())
+                return "Super";
+            else if (OperatingSystem.IsWindows())
+                return "Win";
+            else if (OperatingSystem.IsMacOS() || OperatingSystem.IsIOS())
+                return "\u2318";
+#endif
+            return "Win";
         }
     }
 }
