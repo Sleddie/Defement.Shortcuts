@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Windows.Input;
 
 namespace Defement.Shortcuts
 {
     public class ShortcutInfo : IEquatable<KeyGesture>, IComparable<KeyGesture>
     {
-        public static bool IsHotkeyValid(Key key, ModifierKeys modifiers)
+        public static bool IsHotkeyValid(Key key, InputModifierKey modifiers)
         {
             if (key < Key.None
                 || key > Key.OemClear)
@@ -65,16 +64,16 @@ namespace Defement.Shortcuts
 
         public required string Name { get; init; }
         public required string Description { get; init; }
-        public required KeyGesture Hotkey { get; init; }
-        public string HotkeyString => Hotkey.ToDisplayString();
+        public required KeyGesture KeyShortcut { get; init; }
+        public string KeyShortcutString => KeyShortcut.ToDisplayString();
 
-        public override string ToString() => HotkeyString;
+        public override string ToString() => KeyShortcutString;
 
-        public bool Equals(KeyGesture? otherKey) =>
-            CompareTo(otherKey) == 0;
+        public bool Equals(KeyGesture? otherKeyShortcut) =>
+            CompareTo(otherKeyShortcut) == 0;
 
-        public int CompareTo(KeyGesture? otherKey) =>
-            Hotkey.CompareWith(otherKey);
+        public int CompareTo(KeyGesture? otherKeyShortcut) =>
+            KeyShortcut.CompareWith(otherKeyShortcut);
 
         public void Invoke() => OnInvoked(this, new());
 
@@ -117,46 +116,6 @@ namespace Defement.Shortcuts
 
             public int CompareWith(KeyGesture? other) =>
                 key.ToDisplayString().Equals(other?.ToDisplayString()) ? 0 : -1;
-        }
-
-        extension(ModifierKeys modifier)
-        {
-            public string ToDisplayString()
-            {
-                string displayString = CheckModifier(modifier, ModifierKeys.Control);
-                displayString = CheckModifier(modifier, ModifierKeys.Windows, displayString);
-                displayString = CheckModifier(modifier, ModifierKeys.Alt, displayString);
-                displayString = CheckModifier(modifier, ModifierKeys.Shift, displayString);
-                return displayString;
-            }
-
-            public string GetDisplayName() =>
-                modifier switch
-                {
-                    ModifierKeys.Control => "Ctrl",
-                    ModifierKeys.Windows => "Win",
-                    ModifierKeys.Alt => "Alt",
-                    ModifierKeys.Shift => "Shift",
-                    _ => ""
-                };
-        }
-
-        private static string CheckModifier(
-            ModifierKeys modifiers,
-            ModifierKeys checkingModifier,
-            string originalModifiersString = "")
-        {
-            if (modifiers.HasFlag(checkingModifier))
-            {
-                if (!string.IsNullOrWhiteSpace(originalModifiersString))
-                    originalModifiersString = originalModifiersString.Trim() + "+";
-                else
-                    originalModifiersString = "";
-
-                originalModifiersString += checkingModifier.GetDisplayName();
-            }
-
-            return originalModifiersString;
         }
     }
 }
