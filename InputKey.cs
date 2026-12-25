@@ -1,4 +1,4 @@
-﻿namespace Defement.Shortcuts
+namespace Defement.Shortcuts
 {
     /// <summary>Enumeration of input keys.</summary>
     public enum InputKey
@@ -147,12 +147,12 @@
         Y = 68,
         /// <summary>The Z key.</summary>
         Z = 69,
-        /// <summary>The left Windows logo key (Microsoft Natural Keyboard).</summary>
-        LWin = 70,
-        /// <summary>The right Windows logo key (Microsoft Natural Keyboard).</summary>
-        RWin = 71,
-        /// <summary>The Application key (Microsoft Natural Keyboard).</summary>
-        Apps = 72,
+        /// <summary>The left OS key.</summary>
+        LeftOsKey = 70,
+        /// <summary>The right OS key.</summary>
+        RightOsKey = 71,
+        /// <summary>The Context Menu key.</summary>
+        ContextMenu = 72,
         /// <summary>The Computer Sleep key.</summary>
         Sleep = 73,
         /// <summary>The 0 key on the numeric keypad.</summary>
