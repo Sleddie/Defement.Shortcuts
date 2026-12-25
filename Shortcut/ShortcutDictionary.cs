@@ -5,7 +5,7 @@ using System.Windows.Input;
 
 namespace Defement.Shortcuts
 {
-    public class ShortcutDictionary : KeyedCollection<KeyGesture, ShortcutInfo>, IReadOnlyDictionary<KeyGesture, ShortcutInfo>
+    public class ShortcutDictionary : KeyedCollection<InputKeyShortcut, ShortcutInfo>, IReadOnlyDictionary<InputKeyShortcut, ShortcutInfo>
     {
         public ShortcutDictionary()
             : base(
@@ -13,21 +13,21 @@ namespace Defement.Shortcuts
                   dictionaryCreationThreshold: 0)
         { }
 
-        public IEnumerable<KeyGesture> Keys =>
-            ((Collection<ShortcutInfo>)this).Select(s => s.Hotkey);
+        public IEnumerable<InputKeyShortcut> Keys =>
+            ((Collection<ShortcutInfo>)this).Select(s => s.KeyShortcut);
 
         public IEnumerable<ShortcutInfo> Values => this;
 
-        public bool ContainsKey(KeyGesture key) =>
+        public bool ContainsKey(InputKeyShortcut key) =>
             ((Collection<ShortcutInfo>)this).Any(s => s.Equals(key));
 
-        protected override KeyGesture GetKeyForItem(ShortcutInfo item) =>
-            item.Hotkey;
+        protected override InputKeyShortcut GetKeyForItem(ShortcutInfo item) =>
+            item.KeyShortcut;
 
-        IEnumerator<KeyValuePair<KeyGesture, ShortcutInfo>> IEnumerable<KeyValuePair<KeyGesture, ShortcutInfo>>.GetEnumerator()
+        IEnumerator<KeyValuePair<InputKeyShortcut, ShortcutInfo>> IEnumerable<KeyValuePair<InputKeyShortcut, ShortcutInfo>>.GetEnumerator()
         {
             foreach (ShortcutInfo shortcut in this)
-                yield return new(shortcut.Hotkey, shortcut);
+                yield return new KeyValuePair(shortcut.KeyShortcut, shortcut);
         }
     }
 
