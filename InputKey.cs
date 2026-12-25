@@ -1,5 +1,6 @@
 ﻿namespace Defement.Shortcuts
 {
+    /// <summary>Enumeration of input keys.</summary>
     public enum InputKey
     {
         /// <summary>No key pressed.</summary>
