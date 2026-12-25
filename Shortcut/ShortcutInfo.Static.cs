@@ -51,18 +51,18 @@ namespace Defement.Shortcuts
         {
             if (!IsKeyShortcutValid(key, modifiers))
             {
-                hotkey = null;
+                keyShortcut = null;
                 return false;
             }
 
             try
             {
-                hotkey = new(key, modifiers);
+                keyShortcut = new InputKeyShortcut(key, modifiers);
                 return true;
             }
             catch (Exception)
             {
-                hotkey = null;
+                keyShortcut = null;
                 return false;
             }
         }
