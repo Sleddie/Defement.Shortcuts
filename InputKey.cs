@@ -4,15 +4,15 @@
     {
         /// <summary>No key pressed.</summary>
         None = 0,
-        /// <summary>The Cancel key.</summary></summary>
+        /// <summary>The Cancel key.</summary>
         Cancel = 1,
-        /// <summary>The Backspace key.</summary></summary>
+        /// <summary>The Backspace key.</summary>
         Back = 2,
-        /// <summary>The Tab key.</summary></summary>
+        /// <summary>The Tab key.</summary>
         Tab = 3,
-        /// <summary>The Linefeed key.</summary></summary>
+        /// <summary>The Linefeed key.</summary>
         LineFeed = 4,
-        /// <summary>The Clear key.</summary></summary>
+        /// <summary>The Clear key.</summary>
         Clear = 5,
         /// <summary>The Enter key.</summary>
         Enter = 6,
