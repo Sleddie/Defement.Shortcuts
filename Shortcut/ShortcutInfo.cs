@@ -4,69 +4,67 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Defement.Shortcuts
 {
-    public class ShortcutInfo : IEquatable<KeyGesture>, IComparable<KeyGesture>
+    public partial class ShortcutInfo : IEquatable<KeyGesture>, IComparable<KeyGesture>
     {
-        public static bool TryCreateHotkey(
-            Key key,
-            ModifierKeys modifiers,
-            out KeyGesture? hotkey)
-        {
-            if (!IsHotkeyValid(key, modifiers))
-            {
-                hotkey = null;
-                return false;
-            }
+#if NET7_0_OR_GREATER
+        public ShortcutInfo() { }
+#endif
 
-            try
-            {
-                hotkey = new(key, modifiers);
-                return true;
-            }
-            catch (Exception)
-            {
-                hotkey = null;
-                return false;
-            }
+#if NET7_0_OR_GREATER
+        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#endif
+        public ShortcutInfo(string name, string description, InputKeyShortcut keyShortcut)
+        {
+            Name = name;
+            Description = description;
+            KeyShortcut = keyShortcut;
         }
 
-        public static bool CanCreateHotKey(Key key, ModifierKeys modifiers) =>
-            TryCreateHotkey(key, modifiers, out _);
-
+#if NET7_0_OR_GREATER
         public required string Name { get; init; }
         public required string Description { get; init; }
         public required KeyGesture KeyShortcut { get; init; }
+#else
+        public string Name { get; }
+        public string Description { get; }
+        public KeyGesture KeyShortcut { get; }
+#endif
+
         public string KeyShortcutString => KeyShortcut.ToDisplayString();
 
         public override string ToString() => KeyShortcutString;
 
-        public bool Equals(KeyGesture? otherKeyShortcut) =>
+        public bool Equals(KeyGesture otherKeyShortcut) =>
             CompareTo(otherKeyShortcut) == 0;
 
-        public int CompareTo(KeyGesture? otherKeyShortcut) =>
-            KeyShortcut.CompareWith(otherKeyShortcut);
+        public int CompareTo(KeyGesture otherKeyShortcut) =>
+            KeyShortcut.CompareTo(otherKeyShortcut);
 
-        public void Invoke() => OnInvoked(this, new());
+        public void Invoke() => OnInvoked(new EventArgs());
 
-        public event EventHandler? Invoked;
+        public event EventHandler Invoked;
 
-        private void OnInvoked(object sender, EventArgs e) =>
-            Invoked?.Invoke(sender, e);
+        private void OnInvoked(EventArgs e) =>
+            Invoked?.Invoke(this, e);
+}
 
-        public class ShortcutInfoComparer : IEqualityComparer<KeyGesture>, IComparer<KeyGesture>
+    public class ShortcutInfoComparer : IEqualityComparer<KeyGesture>, IComparer<KeyGesture>
+    {
+        public bool Equals(KeyGesture x, KeyGesture y) =>
+            Compare(x, y) == 0;
+
+        public int GetHashCode(
+#if NET7_0_OR_GREATER
+            [System.Diagnostics.CodeAnalysis.DisallowNull]
+#endif
+            KeyGesture obj) => obj.ToDisplayString().GetHashCode();
+
+        public int Compare(KeyGesture x, KeyGesture y)
         {
-            public bool Equals(KeyGesture? x, KeyGesture? y) =>
-                Compare(x, y) == 0;
+            if (x is null)
+                return y is null ? 0 : -1;
 
-            public int GetHashCode([DisallowNull] KeyGesture obj) =>
-                obj.ToDisplayString().GetHashCode();
-
-            public int Compare(KeyGesture? x, KeyGesture? y)
-            {
-                if (x is null)
-                    return y is null ? 0 : -1;
-
-                return x.CompareWith(y);
-            }
+            return x.CompareWith(y);
         }
     }
 
