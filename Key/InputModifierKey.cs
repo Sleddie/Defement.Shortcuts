@@ -68,5 +68,18 @@ namespace Defement.Shortcuts
 
             return hasFlag;
         }
+
+        /// <summary>Converts specified modifier key combination to display string.</summary>
+        /// <param name="modifier">The modifier key combination.</param>
+        /// <returns>The string that represents the modifier key combination.</returns>
+        public static string ToDisplayString(this InputModifierKey modifier)
+        {
+            string displayString = "";
+            modifier.HasFlag(InputModifierKey.Control, ref displayString);
+            modifier.HasFlag(InputModifierKey.Shift, ref displayString);
+            modifier.HasFlag(InputModifierKey.Alt, ref displayString);
+            modifier.HasFlag(InputModifierKey.OsKey, ref displayString);
+            return displayString;
+        }
     }
 }
