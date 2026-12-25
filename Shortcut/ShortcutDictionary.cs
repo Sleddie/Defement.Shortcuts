@@ -8,7 +8,7 @@ namespace Defement.Shortcuts
     {
         public ShortcutDictionary()
             : base(
-                  new ShortcutInfo.ShortcutInfoComparer(),
+                  new ShortcutInfoComparer(),
                   dictionaryCreationThreshold: 0)
         { }
 
@@ -26,7 +26,7 @@ namespace Defement.Shortcuts
         IEnumerator<KeyValuePair<InputKeyShortcut, ShortcutInfo>> IEnumerable<KeyValuePair<InputKeyShortcut, ShortcutInfo>>.GetEnumerator()
         {
             foreach (ShortcutInfo shortcut in this)
-                yield return new KeyValuePair(shortcut.KeyShortcut, shortcut);
+                yield return new KeyValuePair<InputKeyShortcut, ShortcutInfo>(shortcut.KeyShortcut, shortcut);
         }
     }
 
