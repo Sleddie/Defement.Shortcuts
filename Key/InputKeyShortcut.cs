@@ -21,11 +21,12 @@ namespace Defement.Shortcuts
         public InputModifierKey Modifiers { get; }
 
         /// <summary>Converts specified key shortcut to display string.</summary>
+        /// <param name="useSymbols"><c>false</c> to get key name, <c>true</c> to get key symbol.</param>
         /// <returns>The string that represents the key shortcut.</returns>
-        public string ToDisplayString()
+        public string ToDisplayString(bool useSymbols = false)
         {
             string keyName = Key.ToString();
-            string modifiersString = Modifiers.ToDisplayString();
+            string modifiersString = Modifiers.ToDisplayString(useSymbols);
             string shortcutString = string.IsNullOrWhiteSpace(modifiersString)
                 ? keyName
                 : $"{modifiersString}+{keyName}";

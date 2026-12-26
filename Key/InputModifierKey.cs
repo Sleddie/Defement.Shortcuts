@@ -73,11 +73,13 @@ namespace Defement.Shortcuts
         /// <param name="modifiers">The modifier key combination to check.</param>
         /// <param name="flag">The criteria modifier key.</param>
         /// <param name="modifiersString">The string that represents modifier key combination.</param>
+        /// <param name="useSymbols"><c>false</c> to get key name, <c>true</c> to get key symbol.</param>
         /// <returns><c>true</c>, if <paramref name="modifiers"/> includes the <paramref name="flag"/>, otherwise, <c>false</c>.</returns>
         public static bool HasFlag(
             this InputModifierKey modifiers,
             InputModifierKey flag,
-            ref string modifiersString)
+            ref string modifiersString,
+            bool useSymbols = false)
         {
             bool hasFlag = modifiers.HasFlag(flag);
 
@@ -88,7 +90,7 @@ namespace Defement.Shortcuts
                 else
                     modifiersString = "";
 
-                modifiersString += flag.GetKeyName();
+                modifiersString += useSymbols ? flag.GetKeySymbol() : flag.GetKeyName();
             }
 
             return hasFlag;
@@ -96,14 +98,15 @@ namespace Defement.Shortcuts
 
         /// <summary>Converts specified modifier key combination to display string.</summary>
         /// <param name="modifier">The modifier key combination.</param>
+        /// <param name="useSymbols"><c>false</c> to get key name, <c>true</c> to get key symbol.</param>
         /// <returns>The string that represents the modifier key combination.</returns>
-        public static string ToDisplayString(this InputModifierKey modifier)
+        public static string ToDisplayString(this InputModifierKey modifier, bool useSymbols = false)
         {
             string displayString = "";
-            modifier.HasFlag(InputModifierKey.Control, ref displayString);
-            modifier.HasFlag(InputModifierKey.Shift, ref displayString);
-            modifier.HasFlag(InputModifierKey.Alt, ref displayString);
-            modifier.HasFlag(InputModifierKey.OsKey, ref displayString);
+            modifier.HasFlag(InputModifierKey.Control, ref displayString, useSymbols);
+            modifier.HasFlag(InputModifierKey.Shift, ref displayString, useSymbols);
+            modifier.HasFlag(InputModifierKey.Alt, ref displayString, useSymbols);
+            modifier.HasFlag(InputModifierKey.OsKey, ref displayString, useSymbols);
             return displayString;
         }
 
