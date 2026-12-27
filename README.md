@@ -1,5 +1,8 @@
 # Defement.Shortcuts
 
+Defines types for storing keyboard shortcuts bound to application actions.  
+Provides an interface for classes that expose their shortcuts as a dictionary.  
+
 ---
 
 ### Target frameworks:
