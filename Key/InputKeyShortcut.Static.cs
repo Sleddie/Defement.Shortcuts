@@ -6,7 +6,7 @@ using System;
 
 namespace Defement.Shortcuts
 {
-    public partial class ShortcutInfo
+    public partial class InputKeyShortcut
     {
         /// <summary>Validates the key combination.</summary>
         /// <param name="key">The main key of the combination.</param>
