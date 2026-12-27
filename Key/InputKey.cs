@@ -41,7 +41,7 @@ namespace Defement.Shortcuts
         ImeNonConvert = 15,
         /// <summary>The IME Accept key.</summary>
         ImeAccept = 16,
-        /// <summary>The IME Mode change request.
+        /// <summary>The IME Mode change request.</summary>
         ImeModeChange = 17,
         /// <summary>The Spacebar key.</summary>
         Space = 18,

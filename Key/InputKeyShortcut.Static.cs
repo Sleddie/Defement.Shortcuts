@@ -11,7 +11,7 @@ namespace Defement.Shortcuts
         /// <summary>Validates the key combination.</summary>
         /// <param name="key">The main key of the combination.</param>
         /// <param name="modifiers">The modifier keys of the combination.</param>
-        /// <returns><c><true</c>, if the key combination is valid, otherwise, <c>false</c>.</returns>
+        /// <returns><c>true</c>, if the key combination is valid, otherwise, <c>false</c>.</returns>
         public static bool IsValid(InputKey key, InputModifierKey modifiers)
         {
             if (key < InputKey.None
@@ -42,7 +42,7 @@ namespace Defement.Shortcuts
             return true;
         }
 
-        /// <summary>Tries to create an instance of <see cref="InputKeyShortcut"/> with the specified <paramref name="key>/> and <paramref name="modifiers"/>.</summary>
+        /// <summary>Tries to create an instance of <see cref="InputKeyShortcut"/> with the specified <paramref name="key"/> and <paramref name="modifiers"/>.</summary>
         /// <param name="key">The main key of the combination.</param>
         /// <param name="modifiers">The modifier keys of the combination.</param>
         /// <param name="keyShortcut">The created <see cref="InputKeyShortcut"/> instance.</param>
@@ -59,7 +59,7 @@ namespace Defement.Shortcuts
 #endif
             keyShortcut)
         {
-            if (!IsKeyShortcutValid(key, modifiers))
+            if (!IsValid(key, modifiers))
             {
                 keyShortcut = null;
                 return false;
