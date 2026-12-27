@@ -8,7 +8,7 @@ namespace Defement.Shortcuts
         /// <summary>Initializes a new instance of a combination of the specified key and mdofiers.</summary>
         /// <param name="key">The main key of the combination.</param>
         /// <param name="modifiers">The modifier keys of the combination.</param>
-        public InputKeyShortcut(InputKey key, InputModifierKey modifiers)
+        public InputKeyShortcut(InputKey key, InputModifierKey modifiers = InputModifierKey.None)
         {
             Key = key;
             Modifiers = modifiers;
