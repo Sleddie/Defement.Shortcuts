@@ -38,6 +38,11 @@ namespace Defement.Shortcuts
             return true;
         }
 
+        /// <summary></summary>
+        /// <param name="key"></param>
+        /// <param name="modifiers"></param>
+        /// <param name="keyShortcut"></param>
+        /// <returns></returns>
         public static bool TryCreateKeyShortcut(
             InputKey key,
             InputModifierKey modifiers,
