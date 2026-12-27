@@ -12,7 +12,7 @@ namespace Defement.Shortcuts
         /// <param name="key"></param>
         /// <param name="modifiers"></param>
         /// <returns><c><true</c>, if the key combination is valid, otherwise, <c>false</c>.</returns>
-        public static bool IsKeyShortcutValid(InputKey key, InputModifierKey modifiers)
+        public static bool IsValid(InputKey key, InputModifierKey modifiers)
         {
             if (key < InputKey.None
                 || key > InputKey.OemClear)
@@ -46,9 +46,9 @@ namespace Defement.Shortcuts
         /// <param name="key"></param>
         /// <param name="modifiers"></param>
         /// <param name="keyShortcut"></param>
-        /// <returns><c>true</c>, if the <see cref="ImputKeyShortcut"/> instance created successfully,
+        /// <returns><c>true</c>, if the <see cref="InputKeyShortcut"/> instance created successfully,
         /// otherwise, <c>false</c>.</returns>
-        public static bool TryCreateKeyShortcut(
+        public static bool TryCreate(
             InputKey key,
             InputModifierKey modifiers,
             out
