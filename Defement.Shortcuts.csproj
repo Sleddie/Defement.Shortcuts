@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>net10.0;net5.0;netcoreapp3.0;netcoreapp1.0;net471;net45;netstandard2.1;netstandard1.1;netstandard1.0</TargetFrameworks>
@@ -15,6 +15,7 @@
     <Description>Useful if you are going to set up shortcuts for your app.</Description>
     <PackageReleaseNotes># v1.0.0
 Provides a `ShortcutDictionary` class for storing your app `ShortcutInfo` set.
+Provides an `IShortcutsOwner` interface for classes that expose their shortcuts as dictionary.
 Multi-targeting.</PackageReleaseNotes>
     <PackageTags>defement;shortcut;hotkey;w3c</PackageTags>
   </PropertyGroup>
