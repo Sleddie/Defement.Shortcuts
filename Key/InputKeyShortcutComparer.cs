@@ -4,7 +4,7 @@ namespace Defement.Shortcuts
 {
     /// <summary>Implements <see cref="IEqualityComparer{InputKeyShortcut}"/> <see cref="IComparer{InputKeyShortcut}"/>
     /// to compare <see cref="InputKeyShortcut"/> instances.</summary>
-    public class ShortcutInfoComparer : IEqualityComparer<InputKeyShortcut>, IComparer<InputKeyShortcut>
+    public class InputKeyShortcutComparer : IEqualityComparer<InputKeyShortcut>, IComparer<InputKeyShortcut>
     {
         /// <summary>Determines whether two specified key shortcuts are the same.</summary>
         /// <param name="x">The first key shortcut.</param>
