@@ -61,12 +61,4 @@ namespace Defement.Shortcuts
                 yield return new KeyValuePair<InputKeyShortcut, ShortcutInfo>(shortcut.KeyShortcut, shortcut);
         }
     }
-
-    /// <summary>Defines a contract for classes that define key shortcuts.</summary>
-    public interface IShortcutsOwner
-    {
-        /// <summary>Gets the key shortcuts defined by this instance.</summary>
-        /// <returns>The key shortcut dictionary.</returns>
-        ShortcutDictionary GetShortcuts();
-    }
 }
