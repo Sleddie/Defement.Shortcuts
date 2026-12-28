@@ -9,7 +9,7 @@ namespace Defement.Shortcuts
     {
         /// <summary>Initializes a key shortcut dictionary.</summary>
         public ShortcutDictionary()
-            : base(new ShortcutInfoComparer(), 0) { }
+            : base(new InputKeyShortcutComparer(), 0) { }
 
         /// <inheritdoc/>
         public IEnumerable<InputKeyShortcut> Keys =>
