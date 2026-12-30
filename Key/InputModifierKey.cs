@@ -23,7 +23,7 @@ namespace Defement.Shortcuts
     /// <summary>Provides extension methods for <see cref="InputModifierKey"/> enumeration.</summary>
     public static class InputModifierKeyExtension
     {
-        /// <summary>Converts specified modifier key to display string.</summary>
+        /// <summary>Converts specified modifier key to a display string.</summary>
         /// <param name="modifier">The modifier key.</param>
         /// <returns>The string that represents the modifier key.</returns>
         public static string GetKeyName(this InputModifierKey modifier)
@@ -43,7 +43,7 @@ namespace Defement.Shortcuts
             }
         }
 
-        /// <summary>Converts specified modifier key to display symbol.</summary>
+        /// <summary>Converts specified modifier key to a display symbol.</summary>
         /// <param name="modifier">The modifier key.</param>
         /// <returns>The symbol string that represents the modifier key.</returns>
         public static string GetKeySymbol(this InputModifierKey modifier)
@@ -123,7 +123,7 @@ namespace Defement.Shortcuts
 
         private static string GetControlKeyName()
         {
-            switch (OsDependentKey.CurrentOsKey)
+            switch (OsMetaKey.CurrentOsKey)
             {
                 case OsKeyName.Command: return "Control";
             }
@@ -138,7 +138,7 @@ namespace Defement.Shortcuts
 
         private static string GetAltKeyName()
         {
-            switch (OsDependentKey.CurrentOsKey)
+            switch (OsMetaKey.CurrentOsKey)
             {
                 case OsKeyName.Command: return "Option";
             }
@@ -147,11 +147,11 @@ namespace Defement.Shortcuts
         }
 
         private static string GetOsKeyName() =>
-            OsDependentKey.GetKeyName();
+            OsMetaKey.GetKeyName();
 
         private static string GetControlKeySymbol()
         {
-            switch (OsDependentKey.CurrentOsKey)
+            switch (OsMetaKey.CurrentOsKey)
             {
                 case OsKeyName.Command: return "\u2303";
             }
@@ -161,7 +161,7 @@ namespace Defement.Shortcuts
 
         private static string GetShiftKeySymbol()
         {
-            switch (OsDependentKey.CurrentOsKey)
+            switch (OsMetaKey.CurrentOsKey)
             {
                 case OsKeyName.Windows:
                 case OsKeyName.Command:
@@ -173,7 +173,7 @@ namespace Defement.Shortcuts
 
         private static string GetAltKeySymbol()
         {
-            switch (OsDependentKey.CurrentOsKey)
+            switch (OsMetaKey.CurrentOsKey)
             {
                 case OsKeyName.Command: return "\u2325";
             }
@@ -182,6 +182,6 @@ namespace Defement.Shortcuts
         }
 
         private static string GetOsKeySymbol() =>
-            OsDependentKey.GetKeySymbol();
+            OsMetaKey.GetKeySymbol();
     }
 }

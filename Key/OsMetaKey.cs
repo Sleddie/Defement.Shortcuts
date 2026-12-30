@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 namespace Defement.Shortcuts
 {
     /// <summary>Provides functionality to determine the current OS and the name of its OS key.</summary>
-    public static class OsDependentKey
+    public static class OsMetaKey
     {
         /// <summary>Gets the key of the current OS.</summary>
         public static OsKeyName CurrentOsKey
