@@ -244,9 +244,9 @@ namespace Defement.Shortcuts
         /// <summary>The right Shift key.</summary>
         RightShift = 117,
         /// <summary>The left CTRL key.</summary>
-        LeftCtrl = 118,
+        LeftControl = 118,
         /// <summary>The right CTRL key.</summary>
-        RightCtrl = 119,
+        RightControl = 119,
         /// <summary>The left ALT key.</summary>
         LeftAlt = 120,
         /// <summary>The right ALT key.</summary>
