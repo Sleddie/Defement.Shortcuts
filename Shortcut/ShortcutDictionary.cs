@@ -11,6 +11,15 @@ namespace Defement.Shortcuts
         public ShortcutDictionary()
             : base(new InputKeyShortcutComparer(), 0) { }
 
+        public ShortcutDictionary(IEnumerable<ShortcutInfo> source)
+            : this()
+        {
+            foreach (ShortcutInfo shortcut in source)
+            {
+                Add(shortcut);
+            }
+        }
+
         /// <inheritdoc/>
         public IEnumerable<InputKeyShortcut> Keys =>
             ((Collection<ShortcutInfo>)this).Select(s => s.KeyShortcut);
