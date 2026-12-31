@@ -25,7 +25,7 @@ namespace Defement.Shortcuts
         /// <returns>The string that represents the key shortcut.</returns>
         public string ToDisplayString(bool useSymbols = false)
         {
-            string keyName = Key.ToString();
+            string keyName = useSymbols ? Key.GetKeySymbol() : Key.GetKeyName();
             string modifiersString = Modifiers.ToDisplayString(useSymbols);
             string shortcutString = string.IsNullOrWhiteSpace(modifiersString)
                 ? keyName

@@ -26,7 +26,10 @@ namespace Defement.Shortcuts
         public InputKeyShortcut KeyShortcut { get; }
 
         /// <summary>Gets the display string that represents the key shortcut.</summary>
-        public string KeyShortcutString => KeyShortcut.ToDisplayString();
+        public string KeyShortcutString => KeyShortcut.ToDisplayString(false);
+
+        /// <summary>Gets the symbolic display string that represents the key shortcut.</summary>
+        public string KeyShortcutSymbolicString => KeyShortcut.ToDisplayString(true);
 
         /// <summary>Gets the string that represents this instance.</summary>
         /// <returns>The string that represents this instance.</returns>
