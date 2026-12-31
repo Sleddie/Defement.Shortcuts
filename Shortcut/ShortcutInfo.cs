@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace Defement.Shortcuts
 {
@@ -48,12 +47,12 @@ namespace Defement.Shortcuts
             KeyShortcut.CompareTo(otherKeyShortcut);
 
         /// <summary>Invokes the action associated with the key shortcut.</summary>
-        public void Invoke() => OnInvoked(new EventArgs());
+        public void Invoke() => OnInvoked(new ShortcutInvokedEventArgs());
 
         /// <summary>The event associated with the key shortcut.</summary>
-        public event EventHandler Invoked;
+        public event EventHandler<ShortcutInvokedEventArgs> Invoked;
 
-        private void OnInvoked(EventArgs e) =>
+        protected virtual void OnInvoked(ShortcutInvokedEventArgs e) =>
             Invoked?.Invoke(this, e);
     }
 }
