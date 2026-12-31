@@ -61,7 +61,7 @@ public partial class MyClass : IShortcutsOwner
 ```csharp
 using Defement.Shortcuts;
 
-InputKeyShortcut myKeyShortcut1 = new InputKeyShortcut(InputKey.D1, InputModifierKey.Control | InputModifierKey.Shift);
+InputKeyShortcut myKeyShortcut1 = new InputKeyShortcut(InputKey.Down, InputModifierKey.Control | InputModifierKey.Shift);
 
 Console.Writeline(myKeyShortcut1.ToDisplayString(false)); // Ctrl+Shift+Down
 // or
